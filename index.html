@@ -1,263 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Dataset Lab prepares, validates, and structures high-quality datasets for AI and machine learning. Join us to contribute or access datasets for research and innovation."
+    />
+    <meta
+      property="og:title"
+      content="Dataset Lab - Preparing the World's Datasets for AI"
+    />
+    <meta
+      property="og:description"
+      content="Preparing the World's Datasets for AI — dataset preparation, validation, and open access for research."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dataset Lab - Preparing the World's Datasets for AI</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#home">Skip to main content</a>
     <!-- Loading Screen -->
     <div class="loading" id="loading">
-        <div class="loader"></div>
+      <div class="loader"></div>
     </div>
 
     <!-- Navigation -->
-     
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#home">
-                <img src="images/logo.png" alt="Dataset Lab Logo" style="height: 40px; margin-right: 4px;">
-                Dataset Lab
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#features">Features</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#impact">Impact</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                    <li class="nav-item d-flex justify-content-center">
-                        <div class="theme-toggle" id="themeToggle" aria-label="Toggle Dark/Light Theme">
-                            <i class="fas fa-sun theme-toggle-icon sun-icon"></i>
-                            <i class="fas fa-moon theme-toggle-icon moon-icon"></i>
-                        </div>
-                    </li>
-                </ul>
-            </div>
+
+    <nav
+      class="navbar navbar-expand-lg fixed-top"
+      aria-label="Primary navigation"
+    >
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <img
+            src="images/logo.svg"
+            alt="Dataset Lab Logo"
+            style="height: 40px; margin-right: 4px"
+          />
+          Dataset Lab
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home" aria-current="page">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#features">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#impact">Impact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item d-flex justify-content-center">
+              <button
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Toggle dark / light theme"
+                aria-pressed="false"
+                title="Toggle theme"
+              >
+                <i
+                  class="fas fa-sun theme-toggle-icon sun-icon"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="fas fa-moon theme-toggle-icon moon-icon"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </li>
+          </ul>
         </div>
+      </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
+    <main>
+      <section id="home" class="hero" role="region" aria-label="Home">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <div class="hero-content fade-in">
-                        <h1>Preparing the World's Datasets for AI</h1>
-                        <p class="lead">We prepare, validate, and structure datasets so teams can train neural networks faster and more responsibly.</p>
-                        <div class="hero-buttons">
-                            <a href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all" class="btn-primary-custom">Contact Via Linkedin</a>
-                            <a href="#about" class="btn-outline-custom">Learn More</a>
-                        </div>
-                    </div>
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="hero-content fade-in">
+                <h1>Preparing the World's Datasets for AI</h1>
+                <p class="lead">
+                  We prepare, validate, and structure datasets so teams can
+                  train neural networks faster and more responsibly.
+                </p>
+                <div class="hero-buttons">
+                  <a
+                    href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all"
+                    class="btn-primary-custom"
+                    >Contact Via Linkedin</a
+                  >
+                  <a href="#about" class="btn-outline-custom">Learn More</a>
                 </div>
-                <div class="col-lg-6 text-center fade-in">
-                    <div class="hero-image-wrapper mx-auto">
-                        <div class="gradient-circle">
-                            <img src="images/hero_dark.png" alt="AI Globe" class="img-fluid rounded-circle" />
-                        </div>
-                    </div>
-                </div>
+              </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="stats">
-      <div class="container">
-          <div class="row">
-              <div class="col-md-3 mb-4">
-                <div class="stat-card fade-in">
-                  <span class="stat-number counter" data-target="10">50</span>
-                  <div class="stat-label">Followers</div>
+            <div class="col-lg-6 text-center fade-in">
+              <div class="hero-image-wrapper mx-auto">
+                <div class="gradient-circle">
+                  <img
+                    src="images/hero_dark.png"
+                    alt="AI Globe"
+                    class="img-fluid rounded-circle"
+                    loading="eager"
+                  />
                 </div>
               </div>
-              <div class="col-md-3 mb-4">
-                <div class="stat-card fade-in">
-                  <span class="stat-number counter" data-target="25">25</span>
-                  <div class="stat-label">Team Members</div>
-                </div>
-              </div>
-              <div class="col-md-3 mb-4">
-                <div class="stat-card fade-in">
-                  <span class="stat-number counter" data-target="2025">2025</span>
-                  <div class="stat-label">Founded</div>
-                </div>
-              </div>
-              <div class="col-md-3 mb-4">
-                <div class="stat-card fade-in">
-                  <span class="stat-number">∞</span>
-                  <div class="stat-label">Impact Potential</div>
-                </div>
-              </div>
+            </div>
           </div>
-      </div>
-    </section>
+        </div>
+      </section>
 
+      <!-- Stats Section -->
+      <section class="stats">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-3 mb-4">
+              <div class="stat-card fade-in">
+                <span
+                  class="stat-number counter"
+                  data-target="10"
+                  aria-live="polite"
+                  >50</span
+                >
+                <div class="stat-label">Followers</div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-4">
+              <div class="stat-card fade-in">
+                <span
+                  class="stat-number counter"
+                  data-target="25"
+                  aria-live="polite"
+                  >25</span
+                >
+                <div class="stat-label">Team Members</div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-4">
+              <div class="stat-card fade-in">
+                <span
+                  class="stat-number counter"
+                  data-target="2025"
+                  aria-live="polite"
+                  >2025</span
+                >
+                <div class="stat-label">Founded</div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-4">
+              <div class="stat-card fade-in">
+                <span class="stat-number" aria-hidden="true">∞</span>
+                <div class="stat-label">Impact Potential</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
     <!-- Features Section -->
     <section id="features" class="features-section">
-        <div class="container">
-            <h2 class="section-title fade-in">Our Core Features</h2>
-            <div class="row">
-                <div class="col-lg-4">
-                    <div class="feature-card fade-in">
-                        <div class="feature-icon">
-                            <i class="fas fa-broom"></i>
-                        </div>
-                        <h4>Data Cleaning & Validation</h4>
-                        <p>Transform messy, fragmented data into clean, structured datasets ready for machine learning applications.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="feature-card fade-in">
-                        <div class="feature-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <h4>Quality Assurance</h4>
-                        <p>Rigorous validation processes ensure every dataset meets the highest standards for AI training and research.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="feature-card fade-in">
-                        <div class="feature-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h4>Contributor Recognition</h4>
-                        <p>Every dataset credits its contributors, showcasing expertise and creating new career opportunities.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="feature-card fade-in">
-                        <div class="feature-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <h4>Open Access</h4>
-                        <p>Make AI-ready datasets freely available to researchers, startups, and nonprofits worldwide.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="feature-card fade-in">
-                        <div class="feature-icon">
-                            <i class="fas fa-rocket"></i>
-                        </div>
-                        <h4>Innovation Acceleration</h4>
-                        <p>Enable faster, more effective innovation by providing ready-to-use, high-quality training data.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="feature-card fade-in">
-                        <div class="feature-icon">
-                            <i class="fas fa-cogs"></i>
-                        </div>
-                        <h4>Deep Learning Ready</h4>
-                        <p>Datasets optimized specifically for deep learning models and advanced AI applications.</p>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title fade-in">Our Core Features</h2>
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-broom"></i>
+              </div>
+              <h4>Data Cleaning & Validation</h4>
+              <p>
+                Transform messy, fragmented data into clean, structured datasets
+                ready for machine learning applications.
+              </p>
             </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h4>Quality Assurance</h4>
+              <p>
+                Rigorous validation processes ensure every dataset meets the
+                highest standards for AI training and research.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h4>Contributor Recognition</h4>
+              <p>
+                Every dataset credits its contributors, showcasing expertise and
+                creating new career opportunities.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-globe"></i>
+              </div>
+              <h4>Open Access</h4>
+              <p>
+                Make AI-ready datasets freely available to researchers,
+                startups, and nonprofits worldwide.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-rocket"></i>
+              </div>
+              <h4>Innovation Acceleration</h4>
+              <p>
+                Enable faster, more effective innovation by providing
+                ready-to-use, high-quality training data.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="feature-card fade-in">
+              <div class="feature-icon">
+                <i class="fas fa-cogs"></i>
+              </div>
+              <h4>Deep Learning Ready</h4>
+              <p>
+                Datasets optimized specifically for deep learning models and
+                advanced AI applications.
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Mission Section -->
     <section id="about" class="mission-section">
-        <div class="container">
-            <div class="mission-content">
-                <h2 class="section-title fade-in">Our Mission</h2>
-                <p class="mission-text fade-in">
-                    Dataset Lab is a non-profit organization dedicated to preparing, validating, and structuring high-impact datasets for AI and machine learning. We believe that clean, reliable data is the foundation of breakthrough innovations that can solve humanity's most pressing challenges. Our work spans from drug-protein binding data for medical breakthroughs to environmental monitoring, agriculture, and education datasets.
-                </p>
-            </div>
+      <div class="container">
+        <div class="mission-content">
+          <h2 class="section-title fade-in">Our Mission</h2>
+          <p class="mission-text fade-in">
+            Dataset Lab is a non-profit organization dedicated to preparing,
+            validating, and structuring high-impact datasets for AI and machine
+            learning. We believe that clean, reliable data is the foundation of
+            breakthrough innovations that can solve humanity's most pressing
+            challenges. Our work spans from drug-protein binding data for
+            medical breakthroughs to environmental monitoring, agriculture, and
+            education datasets.
+          </p>
         </div>
+      </div>
     </section>
 
     <!-- Impact Areas -->
     <section id="impact" class="impact-section">
-        <div class="container">
-            <h2 class="section-title fade-in">Impact Areas</h2>
-            <div class="row">
-                <div class="col-lg-3 col-md-6">
-                    <div class="impact-item fade-in">
-                        <div class="impact-icon">
-                            <i class="fas fa-heartbeat"></i>
-                        </div>
-                        <h5>Healthcare</h5>
-                        <p>Drug discovery, protein binding, medical imaging, and clinical research datasets.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="impact-item fade-in">
-                        <div class="impact-icon">
-                            <i class="fas fa-leaf"></i>
-                        </div>
-                        <h5>Environment</h5>
-                        <p>Climate monitoring, pollution tracking, and sustainable development datasets.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="impact-item fade-in">
-                        <div class="impact-icon">
-                            <i class="fas fa-seedling"></i>
-                        </div>
-                        <h5>Agriculture</h5>
-                        <p>Crop optimization, soil analysis, and food security research datasets.</p>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="impact-item fade-in">
-                        <div class="impact-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <h5>Education</h5>
-                        <p>Learning analytics, educational outcomes, and accessibility datasets.</p>
-                    </div>
-                </div>
+      <div class="container">
+        <h2 class="section-title fade-in">Impact Areas</h2>
+        <div class="row">
+          <div class="col-lg-3 col-md-6">
+            <div class="impact-item fade-in">
+              <div class="impact-icon">
+                <i class="fas fa-heartbeat"></i>
+              </div>
+              <h5>Healthcare</h5>
+              <p>
+                Drug discovery, protein binding, medical imaging, and clinical
+                research datasets.
+              </p>
             </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="impact-item fade-in">
+              <div class="impact-icon">
+                <i class="fas fa-leaf"></i>
+              </div>
+              <h5>Environment</h5>
+              <p>
+                Climate monitoring, pollution tracking, and sustainable
+                development datasets.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="impact-item fade-in">
+              <div class="impact-icon">
+                <i class="fas fa-seedling"></i>
+              </div>
+              <h5>Agriculture</h5>
+              <p>
+                Crop optimization, soil analysis, and food security research
+                datasets.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="impact-item fade-in">
+              <div class="impact-icon">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <h5>Education</h5>
+              <p>
+                Learning analytics, educational outcomes, and accessibility
+                datasets.
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Team Section -->
     <section class="team-section">
-        <div class="container">
-            <div class="team-info fade-in">
-                <h2 class="section-title">About Dataset Lab</h2>
-                <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8;">
-                    Founded in 2025, Dataset Lab operates at the intersection of data science and social impact. Our small but dedicated team works tirelessly to ensure that high-quality datasets are accessible to researchers and innovators worldwide.
-                </p>
-                <div class="company-info">
-                    <div class="company-stat">
-                        <div class="number">2025</div>
-                        <div class="label">Founded</div>
-                    </div>
-                    <div class="company-stat">
-                        <div class="number">2-10</div>
-                        <div class="label">Employees</div>
-                    </div>
-                    <div class="company-stat">
-                        <div class="number">Non-Profit</div>
-                        <div class="label">Organization</div>
-                    </div>
-                    <div class="company-stat">
-                        <div class="number">Global</div>
-                        <div class="label">Impact</div>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="team-info fade-in">
+          <h2 class="section-title">About Dataset Lab</h2>
+          <p
+            style="
+              font-size: 1.1rem;
+              color: var(--text-secondary);
+              line-height: 1.8;
+            "
+          >
+            Founded in 2025, Dataset Lab operates at the intersection of data
+            science and social impact. Our small but dedicated team works
+            tirelessly to ensure that high-quality datasets are accessible to
+            researchers and innovators worldwide.
+          </p>
+          <div class="company-info">
+            <div class="company-stat">
+              <div class="number">2025</div>
+              <div class="label">Founded</div>
             </div>
+            <div class="company-stat">
+              <div class="number">2-10</div>
+              <div class="label">Employees</div>
+            </div>
+            <div class="company-stat">
+              <div class="number">Non-Profit</div>
+              <div class="label">Organization</div>
+            </div>
+            <div class="company-stat">
+              <div class="number">Global</div>
+              <div class="label">Impact</div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- what in it for contributors -->
@@ -273,9 +392,10 @@
               <div class="impact-icon"><i class="fas fa-user-check"></i></div>
               <h5>Public Credit & Portfolio</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Verifiable contribution history<br>
-                <i class="fas fa-check"></i> Public portfolio of dataset work<br>
-                <i class="fas fa-check"></i> Recognition across prep, validation, and review
+                <i class="fas fa-check"></i> Verifiable contribution history<br />
+                <i class="fas fa-check"></i> Public portfolio of dataset work<br />
+                <i class="fas fa-check"></i> Recognition across prep,
+                validation, and review
               </p>
             </div>
           </div>
@@ -285,8 +405,8 @@
               <div class="impact-icon"><i class="fas fa-edit"></i></div>
               <h5>Per-Change Attribution</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Named release notes<br>
-                <i class="fas fa-check"></i> Reviewer badges<br>
+                <i class="fas fa-check"></i> Named release notes<br />
+                <i class="fas fa-check"></i> Reviewer badges<br />
                 <i class="fas fa-check"></i> Test authorship credits
               </p>
             </div>
@@ -297,9 +417,10 @@
               <div class="impact-icon"><i class="fas fa-briefcase"></i></div>
               <h5>Consulting Pathway</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Direct contact via dataset pages<br>
-                <i class="fas fa-check"></i> Evidence of domain expertise<br>
-                <i class="fas fa-check"></i> Priority for paid roles & collaborations
+                <i class="fas fa-check"></i> Direct contact via dataset pages<br />
+                <i class="fas fa-check"></i> Evidence of domain expertise<br />
+                <i class="fas fa-check"></i> Priority for paid roles &
+                collaborations
               </p>
             </div>
           </div>
@@ -309,9 +430,11 @@
               <div class="impact-icon"><i class="fas fa-users"></i></div>
               <h5>Community & Mentorship</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Collaborate on real data problems<br>
-                <i class="fas fa-check"></i> Receive reviews & feedback<br>
-                <i class="fas fa-check"></i> Grow ML ops & data engineering skills
+                <i class="fas fa-check"></i> Collaborate on real data
+                problems<br />
+                <i class="fas fa-check"></i> Receive reviews & feedback<br />
+                <i class="fas fa-check"></i> Grow ML ops & data engineering
+                skills
               </p>
             </div>
           </div>
@@ -321,8 +444,8 @@
               <div class="impact-icon"><i class="fas fa-shield-alt"></i></div>
               <h5>Responsible AI</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Document caveats & biases<br>
-                <i class="fas fa-check"></i> Ethical model training support<br>
+                <i class="fas fa-check"></i> Document caveats & biases<br />
+                <i class="fas fa-check"></i> Ethical model training support<br />
                 <i class="fas fa-check"></i> Transparent data provenance
               </p>
             </div>
@@ -333,8 +456,8 @@
               <div class="impact-icon"><i class="fas fa-lightbulb"></i></div>
               <h5>Innovation Recognition</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Highlighted in dataset showcases<br>
-                <i class="fas fa-check"></i> Featured contributor spotlights<br>
+                <i class="fas fa-check"></i> Highlighted in dataset showcases<br />
+                <i class="fas fa-check"></i> Featured contributor spotlights<br />
                 <i class="fas fa-check"></i> Invitations to pilot new tools
               </p>
             </div>
@@ -345,8 +468,9 @@
               <div class="impact-icon"><i class="fas fa-globe"></i></div>
               <h5>Global Impact</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Contributions used in real-world research<br>
-                <i class="fas fa-check"></i> Support for underserved regions<br>
+                <i class="fas fa-check"></i> Contributions used in real-world
+                research<br />
+                <i class="fas fa-check"></i> Support for underserved regions<br />
                 <i class="fas fa-check"></i> Alignment with UN SDGs
               </p>
             </div>
@@ -357,8 +481,9 @@
               <div class="impact-icon"><i class="fas fa-certificate"></i></div>
               <h5>Skill Certification</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Earn badges for verified contributions<br>
-                <i class="fas fa-check"></i> Track growth across domains<br>
+                <i class="fas fa-check"></i> Earn badges for verified
+                contributions<br />
+                <i class="fas fa-check"></i> Track growth across domains<br />
                 <i class="fas fa-check"></i> Shareable credentials
               </p>
             </div>
@@ -369,8 +494,8 @@
               <div class="impact-icon"><i class="fas fa-comments"></i></div>
               <h5>Feedback Loop</h5>
               <p align="left">
-                <i class="fas fa-check"></i> Receive actionable insights<br>
-                <i class="fas fa-check"></i> Influence dataset improvements<br>
+                <i class="fas fa-check"></i> Receive actionable insights<br />
+                <i class="fas fa-check"></i> Influence dataset improvements<br />
                 <i class="fas fa-check"></i> Shape future contributor tools
               </p>
             </div>
@@ -381,52 +506,78 @@
 
     <!-- CTA Section -->
     <section id="contact" class="cta-section">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="section-title fade-in">Ready to Make an Impact?</h2>
-                <p class="lead fade-in" style="color: var(--text-secondary); margin-bottom: 2rem;">
-                    Join us in preparing the world's datasets for AI that solves humanity's toughest challenges.
-                </p>
-                <div class="fade-in">
-                    <a href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all" class="btn-outline-custom">Get in Touch</a>
-                </div>
-            </div>
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="section-title fade-in">Ready to Make an Impact?</h2>
+          <p
+            class="lead fade-in"
+            style="color: var(--text-secondary); margin-bottom: 2rem"
+          >
+            Join us in preparing the world's datasets for AI that solves
+            humanity's toughest challenges.
+          </p>
+          <div class="fade-in">
+            <a
+              href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all"
+              class="btn-outline-custom"
+              >Get in Touch</a
+            >
+          </div>
+          <div id="contactFormMount" style="margin-top: 1.5rem"></div>
         </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h5 style="background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                      <a class="navbar-brand" href="#home">
-                        <img src="images/logo.png" alt="Dataset Lab Logo" style="height: 40px; margin-right: 8px;">
-                        Dataset Lab
-                      </a>
-                    </h5>
-                </div>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#features">Features</a>
-                    <a href="#impact">Impact</a>
-                    <a href="#contact">Contact</a>
-                </div>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all"><i class="fab fa-linkedin"></i></a>
-                    <a href="#"><i class="fab fa-github"></i></a>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 Dataset Lab. All rights reserved. | Preparing the world's datasets for AI that solves humanity's toughest challenges.</p>
-            </div>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <h5
+              style="
+                background: var(--gradient-1);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+              "
+            >
+              <a class="navbar-brand" href="#home">
+                <img
+                  src="images/logo.svg"
+                  alt="Dataset Lab Logo"
+                  style="height: 40px; margin-right: 8px"
+                />
+                Dataset Lab
+              </a>
+            </h5>
+          </div>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#impact">Impact</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a
+              href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
         </div>
+        <div class="copyright">
+          <p>
+            &copy; 2025 Dataset Lab. All rights reserved. | Preparing the
+            world's datasets for AI that solves humanity's toughest challenges.
+          </p>
+        </div>
+      </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

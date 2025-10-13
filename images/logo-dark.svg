@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="240" height="40" viewBox="0 0 240 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dataset Lab logo - dark">
+  <defs>
+    <style>
+      .word{font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; font-weight:700; font-size:18px; fill: #ffffff;} 
+      .mark{fill:#ffffff;} 
+    </style>
+  </defs>
+  <g transform="translate(0,0)">
+    <g transform="translate(4,4)">
+      <circle cx="14" cy="14" r="14" class="mark" opacity="0.96" />
+      <g transform="translate(6,6)" fill="#000" opacity="0.0">
+        <!-- intentionally left blank for simple mark in dark mode -->
+      </g>
+    </g>
+    <text x="44" y="24" class="word">Dataset Lab</text>
+  </g>
+</svg>
