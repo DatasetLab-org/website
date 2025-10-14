@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="160" height="48" viewBox="0 0 160 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dataset Lab - Variant C Dark">
+  <defs>
+    <style>
+      .word{font-family:Inter, 'Segoe UI', Tahoma, sans-serif; font-weight:700; font-size:18px; fill:#ffffff;} 
+      .mono{font-family:monospace; font-weight:700; font-size:20px; fill:#00d4aa;} 
+    </style>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="40" height="40" rx="8" fill="#0f1724" />
+    <text x="8" y="28" class="mono">DL</text>
+    <text x="56" y="30" class="word">Dataset Lab</text>
+  </g>
+</svg>

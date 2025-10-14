@@ -97,7 +97,7 @@ body {
   width: auto;
   height: auto;
   padding: 0.4rem 0.6rem;
-  background: rgba(0,0,0,0.8);
+  background: rgba(0, 0, 0, 0.8);
   color: #fff;
   z-index: 9999;
   border-radius: 6px;
@@ -105,8 +105,43 @@ body {
 
 /* Accessible focus styles (keyboard only) */
 :focus-visible {
-  outline: 3px solid rgba(0,212,170,0.9);
+  outline: 3px solid rgba(0, 212, 170, 0.9);
   outline-offset: 2px;
+}
+
+/* Theme toggle switch visuals */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+.theme-toggle:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.14);
+}
+.theme-toggle .theme-toggle-icon {
+  font-size: 14px;
+  color: var(--text-secondary);
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.theme-toggle .theme-toggle-icon.active {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--primary-color);
+}
+.theme-toggle .sun-icon {
+  transform: translateY(-2px);
+}
+.theme-toggle .moon-icon {
+  transform: translateY(2px);
 }
 
 /* Scrollbar */
@@ -150,6 +185,12 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+.navbar-brand img {
+  height: 40px;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
 }
 .navbar-nav .nav-link {
   color: var(--text-primary) !important;

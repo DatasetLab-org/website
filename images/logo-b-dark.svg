@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="220" height="48" viewBox="0 0 220 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dataset Lab - Variant B Dark">
+  <defs>
+    <style>
+      .word{font-family:Inter, 'Segoe UI', Tahoma, sans-serif; font-weight:700; font-size:18px; fill:#ffffff;} 
+      .mark-fill{fill:#ffffff; opacity:0.95;} 
+    </style>
+  </defs>
+  <g>
+    <circle cx="24" cy="24" r="20" class="mark-fill" />
+    <g transform="translate(12,12)" fill="#0f1724">
+      <rect x="0" y="0" width="2" height="2"/>
+      <rect x="6" y="0" width="2" height="2"/>
+      <rect x="12" y="0" width="2" height="2"/>
+      <rect x="0" y="6" width="2" height="2"/>
+      <rect x="6" y="6" width="2" height="2"/>
+      <rect x="12" y="6" width="2" height="2"/>
+    </g>
+    <text x="56" y="30" class="word">Dataset Lab</text>
+  </g>
+</svg>

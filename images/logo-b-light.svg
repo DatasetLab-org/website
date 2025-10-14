@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="220" height="48" viewBox="0 0 220 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dataset Lab - Variant B Light">
+  <defs>
+    <linearGradient id="gB" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#00d4aa"/>
+      <stop offset="1" stop-color="#0066cc"/>
+    </linearGradient>
+    <style>
+      .word{font-family:Inter, 'Segoe UI', Tahoma, sans-serif; font-weight:700; font-size:18px; fill:url(#gB);} 
+      .mark-fill{fill:url(#gB);} 
+    </style>
+  </defs>
+  <g>
+    <circle cx="24" cy="24" r="20" class="mark-fill" />
+    <g transform="translate(12,12)" fill="#fff">
+      <rect x="0" y="0" width="2" height="2"/>
+      <rect x="6" y="0" width="2" height="2"/>
+      <rect x="12" y="0" width="2" height="2"/>
+      <rect x="0" y="6" width="2" height="2"/>
+      <rect x="6" y="6" width="2" height="2"/>
+      <rect x="12" y="6" width="2" height="2"/>
+    </g>
+    <text x="56" y="30" class="word">Dataset Lab</text>
+  </g>
+</svg>

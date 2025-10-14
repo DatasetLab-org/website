@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="220" height="48" viewBox="0 0 220 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dataset Lab - Variant A Dark">
+  <defs>
+    <style>
+      .word{font-family:Inter, 'Segoe UI', Tahoma, sans-serif; font-weight:700; font-size:18px; fill:#ffffff;} 
+    </style>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="48" height="48" rx="10" fill="#0f1724"/>
+    <g transform="translate(8,8)" fill="#00d4aa">
+      <rect x="0" y="0" width="6" height="6" rx="1"/>
+      <rect x="10" y="0" width="6" height="6" rx="1"/>
+      <rect x="0" y="10" width="6" height="6" rx="1"/>
+      <rect x="10" y="10" width="6" height="6" rx="1"/>
+    </g>
+    <text x="64" y="30" class="word">Dataset Lab</text>
+  </g>
+</svg>

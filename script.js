@@ -1,10 +1,31 @@
-// Loading screen
-window.addEventListener("load", function () {
+// Loading screen: preferred hide on window load, but add fallbacks so
+// the overlay can't block the page indefinitely (fixes unclickable UI)
+(function () {
   const loading = document.getElementById("loading");
-  setTimeout(() => {
-    loading.classList.add("hidden");
-  }, 1000);
-});
+
+  function hideLoading(delay = 0) {
+    if (!loading) return;
+    setTimeout(() => loading.classList.add("hidden"), delay);
+  }
+
+  // Preferred: hide shortly after full window load
+  window.addEventListener("load", function () {
+    hideLoading(1000);
+  });
+
+  // Also hide after DOMContentLoaded in case some resources hang
+  window.addEventListener("DOMContentLoaded", function () {
+    hideLoading(1200);
+  });
+
+  // Fallback: ensure loading is removed after 3s regardless
+  const fallback = setTimeout(() => {
+    hideLoading(0);
+  }, 3000);
+
+  // Clear fallback when the page actually finishes loading
+  window.addEventListener("load", () => clearTimeout(fallback));
+})();
 
 // Theme switching functionality (accessible)
 const themeToggle = document.getElementById("themeToggle");
@@ -15,11 +36,24 @@ const savedTheme = localStorage.getItem("theme") || "dark";
 body.setAttribute("data-theme", savedTheme);
 
 if (themeToggle) {
-  // Initialize aria-pressed according to current theme
+  // Initialize aria-checked according to current theme
   themeToggle.setAttribute(
-    "aria-pressed",
+    "aria-checked",
     savedTheme === "dark" ? "true" : "false"
   );
+
+  // Set active icon class based on initial theme
+  const sunIcon = themeToggle.querySelector(".sun-icon");
+  const moonIcon = themeToggle.querySelector(".moon-icon");
+  if (sunIcon && moonIcon) {
+    if (savedTheme === "dark") {
+      sunIcon.classList.add("active");
+      moonIcon.classList.remove("active");
+    } else {
+      sunIcon.classList.remove("active");
+      moonIcon.classList.add("active");
+    }
+  }
 
   function toggleTheme() {
     const currentTheme = body.getAttribute("data-theme");
@@ -27,15 +61,37 @@ if (themeToggle) {
     body.setAttribute("data-theme", newTheme);
     localStorage.setItem("theme", newTheme);
     themeToggle.setAttribute(
-      "aria-pressed",
+      "aria-checked",
       newTheme === "dark" ? "true" : "false"
     );
+
+    // Toggle icon visibility
+    if (sunIcon && moonIcon) {
+      if (newTheme === "dark") {
+        sunIcon.classList.add("active");
+        moonIcon.classList.remove("active");
+      } else {
+        sunIcon.classList.remove("active");
+        moonIcon.classList.add("active");
+      }
+    }
 
     // Subtle animation effect
     body.style.transition = "background-color 0.25s ease, color 0.25s ease";
     setTimeout(() => {
       body.style.transition = "";
     }, 300);
+    // Announce theme change for assistive tech
+    const announcer = document.getElementById('themeAnnounce');
+    if (announcer) announcer.textContent = `Switched to ${newTheme} mode`;
+
+    // Update logo and hero to match the new theme
+    try {
+      updateLogoForTheme(newTheme);
+      updateHeroForTheme(newTheme);
+    } catch (e) {
+      // ignore if functions aren't ready yet
+    }
   }
 
   themeToggle.addEventListener("click", toggleTheme);
@@ -51,14 +107,19 @@ if (themeToggle) {
 
 // Swap logo based on theme for better visibility
 function updateLogoForTheme(theme) {
-  const logoImgs = document.querySelectorAll(
-    'img[src$="logo.svg"], img[src$="logo.png"]'
-  );
-  logoImgs.forEach((img) => {
-    // if dark theme, use logo-dark else use primary svg
-    if (theme === "dark") img.src = "images/logo.svg";
-    else img.src = "images/logo-dark.svg";
-  });
+  // Navbar mark (use mark-light / mark-dark)
+  const navbarMark = document.querySelector(".navbar-brand img");
+  if (navbarMark) {
+    navbarMark.src =
+      theme === "dark" ? "images/mark-light.svg" : "images/mark-dark.svg";
+  }
+
+  // Footer/wide wordmark: look for logo.svg or logo.png in footer
+  const footerLogo = document.querySelector("footer .footer-brand img");
+  if (footerLogo) {
+    footerLogo.src =
+      theme === "dark" ? "images/logo.svg" : "images/logo-dark.svg";
+  }
 }
 
 // Run on load and on theme change
@@ -68,6 +129,50 @@ if (themeToggle) {
     updateLogoForTheme(body.getAttribute("data-theme"))
   );
   observer.observe(body, { attributes: true, attributeFilter: ["data-theme"] });
+}
+
+// Detect WebP support (simple promise wrapper)
+function supportsWebP() {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img.width === 1 && img.height === 1);
+    img.onerror = () => resolve(false);
+    img.src =
+      "data:image/webp;base64,UklGRiIAAABXRUJQVlA4TAYAAAAvAAAAAAfQ//73v/+BiOh/AAA=";
+  });
+}
+
+// Update hero image sources (respect theme and webp support)
+async function updateHeroForTheme(theme) {
+  const heroImg = document.getElementById("heroImage");
+  const webpSource = document.getElementById("heroWebpSource");
+  if (!heroImg) return;
+  const webp = await supportsWebP();
+
+  if (theme === "dark") {
+    if (webp && webpSource)
+      webpSource.srcset =
+        "images/hero_dark.webp 1x, images/hero_dark@2x.webp 2x";
+    heroImg.src = "images/hero_dark.png";
+    heroImg.srcset = "images/hero_dark.png 1x, images/hero_dark@2x.png 2x";
+  } else {
+    if (webp && webpSource)
+      webpSource.srcset = "images/hero.webp 1x, images/hero@2x.webp 2x";
+    heroImg.src = "images/hero.png";
+    heroImg.srcset = "images/hero.png 1x, images/hero@2x.png 2x";
+  }
+}
+
+// Initialize hero image sources and update when theme changes
+updateHeroForTheme(body.getAttribute("data-theme"));
+if (themeToggle) {
+  const heroObserver = new MutationObserver(() =>
+    updateHeroForTheme(body.getAttribute("data-theme"))
+  );
+  heroObserver.observe(body, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
 }
 
 // Mount a simple contact form inside #contactFormMount
@@ -269,15 +374,48 @@ document
     });
   });
 
-// Dynamic gradient animation
-const hero = document.querySelector(".hero");
+// Dynamic gradient animation using rAF and respecting reduced-motion
+const heroEl = document.querySelector('.hero');
 let gradientAngle = 135;
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-setInterval(() => {
-  gradientAngle += 1;
+function tickGradient() {
+  if (!heroEl || prefersReduced) return;
+  gradientAngle += 0.25; // slow, subtle
   if (gradientAngle > 225) gradientAngle = 135;
-  hero.style.background = `linear-gradient(${gradientAngle}deg, var(--gradient-start) 0%, var(--gradient-end) 100%)`;
-}, 100);
+  heroEl.style.background = `linear-gradient(${gradientAngle}deg, var(--gradient-1))`;
+  requestAnimationFrame(tickGradient);
+}
+
+requestAnimationFrame(tickGradient);
+
+// Consolidate scroll handlers to a single rAF-driven listener
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const navbar = document.querySelector('.navbar');
+    const scrolled = window.scrollY;
+    if (navbar) {
+      if (scrolled > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+
+      if (scrolled > 100 && scrolled > lastScrollTop) navbar.style.transform = 'translateY(-100%)';
+      else navbar.style.transform = 'translateY(0)';
+    }
+
+    // Parallax hero
+    const hero = document.querySelector('.hero');
+    if (hero) hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+
+    lastScrollTop = scrolled;
+    ticking = false;
+  });
+}
+
+window.removeEventListener('scroll', () => {}); // best-effort cleanup
+window.addEventListener('scroll', onScroll, { passive: true });
 
 // Typing effect for hero title
 function typeWriter(element, text, speed = 50) {

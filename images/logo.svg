@@ -1,34 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="240" height="40" viewBox="0 0 240 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dataset Lab logo">
+<svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dataset Lab logo">
   <defs>
-    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+    <linearGradient id="lg" x1="0" x2="1" y1="0" y2="1">
       <stop offset="0" stop-color="#00d4aa"/>
       <stop offset="1" stop-color="#0066cc"/>
     </linearGradient>
     <style>
-      .word{font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; font-weight:700; font-size:18px; fill: url(#g1);} 
-      .mark{fill:url(#g1);} 
+      .word{font-family:Segoe UI, Tahoma, Geneva, Verdana, sans-serif; font-weight:700; font-size:16px; fill:url(#lg);} 
     </style>
   </defs>
-
-  <!-- mark: stylized globe + data grid -->
-  <g transform="translate(0,0)">
-    <g transform="translate(4,4)">
-      <circle cx="14" cy="14" r="14" class="mark" opacity="0.96" />
+  <g>
+    <g transform="translate(0,4)">
+      <circle cx="14" cy="14" r="12" fill="url(#lg)" />
       <g transform="translate(6,6)" fill="#fff" opacity="0.9">
         <rect x="0" y="0" width="2" height="2" rx="0.3"/>
         <rect x="4" y="0" width="2" height="2" rx="0.3"/>
         <rect x="8" y="0" width="2" height="2" rx="0.3"/>
-        <rect x="0" y="4" width="2" height="2" rx="0.3"/>
-        <rect x="4" y="4" width="2" height="2" rx="0.3"/>
-        <rect x="8" y="4" width="2" height="2" rx="0.3"/>
-        <rect x="0" y="8" width="2" height="2" rx="0.3"/>
-        <rect x="4" y="8" width="2" height="2" rx="0.3"/>
-        <rect x="8" y="8" width="2" height="2" rx="0.3"/>
       </g>
     </g>
-
-    <!-- wordmark -->
     <text x="44" y="24" class="word">Dataset Lab</text>
   </g>
 </svg>
