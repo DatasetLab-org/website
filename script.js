@@ -82,7 +82,7 @@ if (themeToggle) {
       body.style.transition = "";
     }, 300);
     // Announce theme change for assistive tech
-    const announcer = document.getElementById('themeAnnounce');
+    const announcer = document.getElementById("themeAnnounce");
     if (announcer) announcer.textContent = `Switched to ${newTheme} mode`;
 
     // Update logo and hero to match the new theme
@@ -107,18 +107,34 @@ if (themeToggle) {
 
 // Swap logo based on theme for better visibility
 function updateLogoForTheme(theme) {
-  // Navbar mark (use mark-light / mark-dark)
-  const navbarMark = document.querySelector(".navbar-brand img");
-  if (navbarMark) {
-    navbarMark.src =
-      theme === "dark" ? "images/mark-light.svg" : "images/mark-dark.svg";
-  }
+  // Choose the exact mark asset for the current theme so navbar and footer
+  // use the same SVG file (ensures identical rendering across both places).
+  const markSrc =
+    theme === "dark" ? "images/mark-light.svg" : "images/mark-dark.svg";
 
-  // Footer/wide wordmark: look for logo.svg or logo.png in footer
-  const footerLogo = document.querySelector("footer .footer-brand img");
-  if (footerLogo) {
-    footerLogo.src =
-      theme === "dark" ? "images/logo.svg" : "images/logo-dark.svg";
+  // Update every element that uses the brand mark class (navbar + footer)
+  const brandMarks = document.querySelectorAll(".brand-mark");
+  brandMarks.forEach((el) => {
+    el.src = markSrc;
+    // Defensive fallback: if the mark fails to load, try copying from the
+    // navbar mark src so we never show a broken image.
+    el.onerror = function () {
+      const navbarMark = document.querySelector(".navbar-brand .brand-mark");
+      if (navbarMark && navbarMark.src) el.src = navbarMark.src;
+      el.onerror = null;
+    };
+  });
+
+  // If there is a separate footer-wide wordmark (older setups), replace it
+  // with the same mark asset so the footer visually matches the navbar.
+  const footerWideLogo = document.querySelector("footer .footer-brand img");
+  if (footerWideLogo) {
+    footerWideLogo.src = markSrc;
+    footerWideLogo.onerror = function () {
+      const navbarMark = document.querySelector(".navbar-brand .brand-mark");
+      if (navbarMark && navbarMark.src) footerWideLogo.src = navbarMark.src;
+      footerWideLogo.onerror = null;
+    };
   }
 }
 
@@ -149,18 +165,10 @@ async function updateHeroForTheme(theme) {
   if (!heroImg) return;
   const webp = await supportsWebP();
 
-  if (theme === "dark") {
-    if (webp && webpSource)
-      webpSource.srcset =
-        "images/hero_dark.webp 1x, images/hero_dark@2x.webp 2x";
-    heroImg.src = "images/hero_dark.png";
-    heroImg.srcset = "images/hero_dark.png 1x, images/hero_dark@2x.png 2x";
-  } else {
-    if (webp && webpSource)
-      webpSource.srcset = "images/hero.webp 1x, images/hero@2x.webp 2x";
-    heroImg.src = "images/hero.png";
-    heroImg.srcset = "images/hero.png 1x, images/hero@2x.png 2x";
-  }
+  // Force dark hero image for consistency (useful when a single strong visual is preferred)
+  if (webp && webpSource) webpSource.srcset = "images/hero_dark.webp";
+  // Use the WebP asset for the hero (smaller and modern format)
+  heroImg.src = "images/hero_dark.webp";
 }
 
 // Initialize hero image sources and update when theme changes
@@ -375,9 +383,11 @@ document
   });
 
 // Dynamic gradient animation using rAF and respecting reduced-motion
-const heroEl = document.querySelector('.hero');
+const heroEl = document.querySelector(".hero");
 let gradientAngle = 135;
-const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReduced = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
 function tickGradient() {
   if (!heroEl || prefersReduced) return;
@@ -395,18 +405,19 @@ function onScroll() {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
-    const navbar = document.querySelector('.navbar');
+    const navbar = document.querySelector(".navbar");
     const scrolled = window.scrollY;
     if (navbar) {
-      if (scrolled > 50) navbar.classList.add('scrolled');
-      else navbar.classList.remove('scrolled');
+      if (scrolled > 50) navbar.classList.add("scrolled");
+      else navbar.classList.remove("scrolled");
 
-      if (scrolled > 100 && scrolled > lastScrollTop) navbar.style.transform = 'translateY(-100%)';
-      else navbar.style.transform = 'translateY(0)';
+      if (scrolled > 100 && scrolled > lastScrollTop)
+        navbar.style.transform = "translateY(-100%)";
+      else navbar.style.transform = "translateY(0)";
     }
 
     // Parallax hero
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector(".hero");
     if (hero) hero.style.transform = `translateY(${scrolled * 0.5}px)`;
 
     lastScrollTop = scrolled;
@@ -414,8 +425,8 @@ function onScroll() {
   });
 }
 
-window.removeEventListener('scroll', () => {}); // best-effort cleanup
-window.addEventListener('scroll', onScroll, { passive: true });
+window.removeEventListener("scroll", () => {}); // best-effort cleanup
+window.addEventListener("scroll", onScroll, { passive: true });
 
 // Typing effect for hero title
 function typeWriter(element, text, speed = 50) {

@@ -181,15 +181,42 @@ body {
 .navbar-brand {
   font-size: 1.8rem;
   font-weight: 700;
-  background: var(--gradient-1);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* keep brand word readable as plain text so it appears consistently
+     in both light and dark themes */
 }
 .navbar-brand img {
   height: 40px;
   width: auto;
   display: inline-block;
+  vertical-align: middle;
+}
+.navbar-brand .brand-word {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  vertical-align: middle;
+  display: inline-block;
+  margin-left: 6px;
+}
+.navbar-brand .brand-mark {
+  height: 36px;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Footer branding alignment and consistency with navbar */
+.footer-brand .brand-mark,
+.navbar-brand .brand-mark,
+.brand-mark {
+  height: 40px;
+}
+.footer-word {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.05rem;
   vertical-align: middle;
 }
 .navbar-nav .nav-link {
@@ -324,6 +351,54 @@ body {
   object-fit: cover;
   border-radius: 50%;
   aspect-ratio: 1/1;
+}
+
+/* Theme-aware hero image and overlays */
+:root {
+  --hero-overlay-dark: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.45)
+  );
+  --hero-overlay-light: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.6)
+  );
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: normal;
+  transition: background 0.25s ease;
+}
+
+/* Dark theme: soft vignette + cool overlay to emphasize neon gradients */
+[data-theme="dark"] .hero::after {
+  background: var(--hero-overlay-dark);
+}
+
+/* Light theme: subtle warm wash for better image readability */
+[data-theme="light"] .hero::after {
+  background: var(--hero-overlay-light);
+}
+
+/* Apply gentle filters to hero image depending on theme */
+.gradient-circle img {
+  position: relative;
+  z-index: 2; /* above the hero::before but below hero text */
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+[data-theme="dark"] .gradient-circle img {
+  filter: contrast(1.02) saturate(1.05) brightness(0.98);
+}
+[data-theme="light"] .gradient-circle img {
+  /* slightly desaturate and brighten for light backgrounds */
+  filter: contrast(1.03) saturate(0.95) brightness(1.05);
 }
 
 /* FEATURES / STATS / Impact basics */
@@ -741,23 +816,145 @@ body {
 }
 .footer {
   background: var(--dark-secondary);
-  padding: 3rem 0 2rem;
+  padding: 2.25rem 0 1.25rem;
   border-top: 1px solid var(--dark-tertiary);
 }
 .footer-content {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+/* Larger screens: distribute footer items horizontally */
+@media (min-width: 768px) {
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+  .footer-links {
+    order: 2;
+  }
+  .footer-brand {
+    order: 1;
+  }
+  .social-links {
+    order: 3;
+  }
+  .footer-word {
+    color: var(--text-primary);
+  }
+}
+
+/* Footer column specific styles */
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+.footer-column--brand {
+  align-items: flex-start;
+}
+.footer-column--nav {
+  align-items: center;
+}
+.footer-column--social {
+  align-items: flex-end;
+}
+
+.footer-tagline {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+/* Social icon appearance and focus styles */
+.social-links a {
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+.social-links a:focus,
+.social-links a:focus-visible {
+  outline: 3px solid rgba(0, 212, 170, 0.12);
+  outline-offset: 3px;
+}
+.social-links a:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.muted-text {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .footer-column--brand {
+    align-items: flex-start;
+  }
+  .footer-column--nav {
+    align-items: center;
+  }
+  .footer-column--social {
+    align-items: flex-end;
+  }
+}
+.footer-brand {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+.footer-brand img {
+  height: 40px;
+}
+.footer-logo {
+  height: 40px;
+  margin-right: 6px;
+}
+.footer-links {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
   flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li {
+  margin: 0 6px;
 }
 .footer-links a {
   color: var(--text-secondary);
   text-decoration: none;
-  margin: 0 1rem;
-  transition: color 0.3s ease;
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0.95;
+  transition: color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
 }
+
+.footer-links a:focus,
+.footer-links a:focus-visible {
+  outline: 3px solid rgba(0, 212, 170, 0.12);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 .footer-links a:hover {
   color: var(--primary-color);
+  transform: translateY(-2px);
+  opacity: 1;
 }
 
 /* Cards mapping when in light theme (ensure readability) */
@@ -768,9 +965,28 @@ body {
 [data-theme="light"] .mission-section,
 [data-theme="light"] .cta-section,
 [data-theme="light"] .footer {
+  /* Keep footer readable in light mode: neutral card background + dark text */
   background: var(--card-bg);
   border-color: var(--border-color);
   color: var(--text-primary);
+}
+
+/* Make footer wordmark match navbar visual weight and gradient treatment */
+.footer .footer-word {
+  background: var(--gradient-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Make sure the brand text itself is always visible and not clipped */
+.navbar-brand .brand-word,
+.footer .footer-word {
+  background: transparent !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: initial !important;
+  color: var(--text-primary) !important;
 }
 
 /* Animations / Misc */
