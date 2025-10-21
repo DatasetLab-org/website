@@ -28,7 +28,7 @@
     />
     <meta
       property="og:description"
-      content="Preparing the World's Datasets for AI — dataset preparation, validation, and open access for research."
+      content="Preparing the World's Datasets for AI – dataset preparation, validation, and open access for research."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://datasetlab.org" />
@@ -36,7 +36,6 @@
       property="og:image"
       content="https://datasetlab.org/images/hero.png"
     />
-    <meta property="og:site_name" content="Dataset Lab" />
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -48,14 +47,6 @@
       name="twitter:description"
       content="High-quality AI datasets for machine learning research and innovation"
     />
-    <meta
-      name="twitter:image"
-      content="https://datasetlab.org/images/hero.png"
-    />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="images/logo-a-light.svg" />
-    <link rel="apple-touch-icon" href="images/logo-a-light.svg" />
 
     <!-- Font Awesome -->
     <link
@@ -63,22 +54,7 @@
       rel="stylesheet"
     />
 
-    <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css" />
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Dataset Lab",
-        "url": "https://datasetlab.org",
-        "logo": "https://datasetlab.org/images/logo-a-light.svg",
-        "description": "Non-profit organization preparing, validating, and structuring high-quality datasets for AI and machine learning",
-        "foundingDate": "2025",
-        "sameAs": ["https://www.linkedin.com/company/datasetlab-org"]
-      }
-    </script>
   </head>
   <body>
     <!-- Skip Navigation -->
@@ -93,8 +69,98 @@
     <nav class="navbar" id="navbar">
       <div class="container">
         <a class="navbar-brand" href="#home">
-          <img src="images/mark-dark.svg" alt="" class="brand-mark" />
-          <span class="brand-word">Dataset Lab</span>
+          <svg
+            class="brand-logo"
+            viewBox="0 0 120 120"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop
+                  offset="0%"
+                  style="stop-color: #2563eb; stop-opacity: 1"
+                />
+                <stop
+                  offset="100%"
+                  style="stop-color: #7c3aed; stop-opacity: 1"
+                />
+              </linearGradient>
+            </defs>
+            <circle cx="30" cy="35" r="8" fill="url(#logoGrad)" opacity="0.9" />
+            <circle cx="30" cy="60" r="8" fill="url(#logoGrad)" opacity="0.9" />
+            <circle cx="30" cy="85" r="8" fill="url(#logoGrad)" opacity="0.9" />
+            <circle cx="60" cy="45" r="10" fill="url(#logoGrad)" />
+            <circle cx="60" cy="75" r="10" fill="url(#logoGrad)" />
+            <circle cx="90" cy="35" r="8" fill="url(#logoGrad)" opacity="0.9" />
+            <circle cx="90" cy="60" r="8" fill="url(#logoGrad)" opacity="0.9" />
+            <circle cx="90" cy="85" r="8" fill="url(#logoGrad)" opacity="0.9" />
+            <line
+              x1="38"
+              y1="35"
+              x2="52"
+              y2="45"
+              stroke="url(#logoGrad)"
+              stroke-width="2.5"
+              opacity="0.6"
+            />
+            <line
+              x1="38"
+              y1="60"
+              x2="52"
+              y2="75"
+              stroke="url(#logoGrad)"
+              stroke-width="2.5"
+              opacity="0.6"
+            />
+            <line
+              x1="38"
+              y1="85"
+              x2="52"
+              y2="75"
+              stroke="url(#logoGrad)"
+              stroke-width="2.5"
+              opacity="0.6"
+            />
+            <line
+              x1="68"
+              y1="45"
+              x2="82"
+              y2="35"
+              stroke="url(#logoGrad)"
+              stroke-width="2.5"
+              opacity="0.6"
+            />
+            <line
+              x1="68"
+              y1="45"
+              x2="82"
+              y2="60"
+              stroke="url(#logoGrad)"
+              stroke-width="2.5"
+              opacity="0.6"
+            />
+            <line
+              x1="68"
+              y1="75"
+              x2="82"
+              y2="60"
+              stroke="url(#logoGrad)"
+              stroke-width="2.5"
+              opacity="0.6"
+            />
+            <line
+              x1="68"
+              y1="75"
+              x2="82"
+              y2="85"
+              stroke="url(#logoGrad)"
+              stroke-width="2.5"
+              opacity="0.6"
+            />
+          </svg>
+          <span class="brand-text"
+            >Dataset<span class="brand-accent">Lab</span></span
+          >
         </a>
         <button
           class="nav-toggle"
@@ -127,8 +193,16 @@
       <section id="home" class="hero">
         <div class="container">
           <div class="hero-grid">
-            <div class="hero-content fade-in">
-              <h1 class="hero-title">Preparing the World's Datasets for AI</h1>
+            <div class="hero-content">
+              <div class="hero-badge">
+                <i class="fas fa-database"></i>
+                <span>AI-Ready Datasets</span>
+              </div>
+              <h1 class="hero-title">
+                Preparing the World's<br /><span class="gradient-text"
+                  >Datasets for AI</span
+                >
+              </h1>
               <p class="hero-lead">
                 We prepare, validate, and structure datasets so teams can train
                 neural networks faster and more responsibly.
@@ -139,43 +213,58 @@
                   class="btn btn-primary"
                   target="_blank"
                   rel="noopener"
-                  >Contact Via LinkedIn</a
                 >
-                <a href="#about" class="btn btn-outline">Learn More</a>
+                  <i class="fab fa-linkedin"></i>
+                  <span>Contact Via LinkedIn</span>
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                  <span>Explore Features</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
               </div>
             </div>
-            <div class="hero-image-wrapper fade-in">
-              <div class="gradient-circle">
-                <img
-                  src="images/hero_dark.webp"
-                  alt="AI Dataset Visualization"
-                  loading="eager"
-                />
-              </div>
+            <div class="hero-image">
+              <img
+                src="https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=1200&auto=format&fit=crop"
+                alt="AI Data Visualization Dashboard"
+                loading="eager"
+              />
             </div>
           </div>
         </div>
       </section>
 
       <!-- Stats Section -->
-      <section class="stats">
+      <section class="stats-section">
         <div class="container">
           <div class="stats-grid">
-            <div class="stat-card fade-in">
-              <span class="stat-number">50</span>
-              <div class="stat-label">Followers</div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <span class="stat-num">25</span>
+              <span class="stat-label">Followers</span>
             </div>
-            <div class="stat-card fade-in">
-              <span class="stat-number">25</span>
-              <div class="stat-label">Team Members</div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-user-friends"></i>
+              </div>
+              <span class="stat-num">10</span>
+              <span class="stat-label">Team Members</span>
             </div>
-            <div class="stat-card fade-in">
-              <span class="stat-number">2025</span>
-              <div class="stat-label">Founded</div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <span class="stat-num">2025</span>
+              <span class="stat-label">Founded</span>
             </div>
-            <div class="stat-card fade-in">
-              <span class="stat-number">∞</span>
-              <div class="stat-label">Impact Potential</div>
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="fas fa-infinity"></i>
+              </div>
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Impact Potential</span>
             </div>
           </div>
         </div>
@@ -184,9 +273,9 @@
       <!-- Features Section -->
       <section id="features" class="features-section">
         <div class="container">
-          <h2 class="section-title fade-in">Our Core Features</h2>
+          <h2 class="section-title">Our Core Features</h2>
           <div class="features-grid">
-            <article class="feature-card fade-in">
+            <article class="feature-card">
               <div class="feature-icon"><i class="fas fa-broom"></i></div>
               <h3>Data Cleaning & Validation</h3>
               <p>
@@ -194,7 +283,7 @@
                 ready for machine learning applications.
               </p>
             </article>
-            <article class="feature-card fade-in">
+            <article class="feature-card">
               <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
               <h3>Quality Assurance</h3>
               <p>
@@ -202,7 +291,7 @@
                 highest standards for AI training and research.
               </p>
             </article>
-            <article class="feature-card fade-in">
+            <article class="feature-card">
               <div class="feature-icon"><i class="fas fa-users"></i></div>
               <h3>Contributor Recognition</h3>
               <p>
@@ -210,7 +299,7 @@
                 creating new career opportunities.
               </p>
             </article>
-            <article class="feature-card fade-in">
+            <article class="feature-card">
               <div class="feature-icon"><i class="fas fa-globe"></i></div>
               <h3>Open Access</h3>
               <p>
@@ -218,7 +307,7 @@
                 startups, and nonprofits worldwide.
               </p>
             </article>
-            <article class="feature-card fade-in">
+            <article class="feature-card">
               <div class="feature-icon"><i class="fas fa-rocket"></i></div>
               <h3>Innovation Acceleration</h3>
               <p>
@@ -226,7 +315,7 @@
                 ready-to-use, high-quality training data.
               </p>
             </article>
-            <article class="feature-card fade-in">
+            <article class="feature-card">
               <div class="feature-icon"><i class="fas fa-cogs"></i></div>
               <h3>Deep Learning Ready</h3>
               <p>
@@ -246,10 +335,8 @@
       >
         <div class="container">
           <div class="mission-content">
-            <h2 id="mission-title" class="section-title fade-in">
-              Our Mission
-            </h2>
-            <p class="mission-text fade-in">
+            <h2 id="mission-title" class="section-title">Our Mission</h2>
+            <p class="mission-text">
               Dataset Lab is a non-profit organization dedicated to preparing,
               validating, and structuring high-impact datasets for AI and
               machine learning. We believe that clean, reliable data is the
@@ -269,60 +356,38 @@
         aria-labelledby="impact-title"
       >
         <div class="container">
-          <h2 id="impact-title" class="section-title fade-in">Impact Areas</h2>
+          <h2 id="impact-title" class="section-title">Impact Areas</h2>
           <div class="impact-grid">
-            <article
-              class="impact-item fade-in"
-              itemscope
-              itemtype="https://schema.org/Thing"
-            >
-              <div class="impact-icon" aria-hidden="true">
-                <i class="fas fa-heartbeat"></i>
-              </div>
-              <h3 itemprop="name">Healthcare</h3>
-              <p itemprop="description">
+            <article class="impact-item">
+              <div class="impact-icon"><i class="fas fa-heartbeat"></i></div>
+              <h3>Healthcare</h3>
+              <p>
                 Drug discovery, protein binding, medical imaging, and clinical
                 research datasets.
               </p>
             </article>
-            <article
-              class="impact-item fade-in"
-              itemscope
-              itemtype="https://schema.org/Thing"
-            >
-              <div class="impact-icon" aria-hidden="true">
-                <i class="fas fa-leaf"></i>
-              </div>
-              <h3 itemprop="name">Environment</h3>
-              <p itemprop="description">
+            <article class="impact-item">
+              <div class="impact-icon"><i class="fas fa-leaf"></i></div>
+              <h3>Environment</h3>
+              <p>
                 Climate monitoring, pollution tracking, and sustainable
                 development datasets.
               </p>
             </article>
-            <article
-              class="impact-item fade-in"
-              itemscope
-              itemtype="https://schema.org/Thing"
-            >
-              <div class="impact-icon" aria-hidden="true">
-                <i class="fas fa-seedling"></i>
-              </div>
-              <h3 itemprop="name">Agriculture</h3>
-              <p itemprop="description">
+            <article class="impact-item">
+              <div class="impact-icon"><i class="fas fa-seedling"></i></div>
+              <h3>Agriculture</h3>
+              <p>
                 Crop optimization, soil analysis, and food security research
                 datasets.
               </p>
             </article>
-            <article
-              class="impact-item fade-in"
-              itemscope
-              itemtype="https://schema.org/Thing"
-            >
-              <div class="impact-icon" aria-hidden="true">
+            <article class="impact-item">
+              <div class="impact-icon">
                 <i class="fas fa-graduation-cap"></i>
               </div>
-              <h3 itemprop="name">Education</h3>
-              <p itemprop="description">
+              <h3>Education</h3>
+              <p>
                 Learning analytics, educational outcomes, and accessibility
                 datasets.
               </p>
@@ -334,7 +399,7 @@
       <!-- Team Section -->
       <section class="team-section">
         <div class="container">
-          <div class="team-info fade-in">
+          <div class="team-info">
             <h2 class="section-title">About Dataset Lab</h2>
             <p class="team-description">
               Founded in 2025, Dataset Lab operates at the intersection of data
@@ -367,9 +432,9 @@
       <!-- Contributor Benefits -->
       <section id="contributor-benefits" class="benefits-section">
         <div class="container">
-          <h2 class="section-title fade-in">Contributor Benefits</h2>
+          <h2 class="section-title">Contributor Benefits</h2>
           <div class="benefits-grid">
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-user-check"></i></div>
               <h3>Public Credit & Portfolio</h3>
               <ul class="benefit-list">
@@ -385,7 +450,7 @@
                 </li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-edit"></i></div>
               <h3>Per-Change Attribution</h3>
               <ul class="benefit-list">
@@ -394,7 +459,7 @@
                 <li><i class="fas fa-check"></i> Test authorship credits</li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-briefcase"></i></div>
               <h3>Consulting Pathway</h3>
               <ul class="benefit-list">
@@ -410,7 +475,7 @@
                 </li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-users"></i></div>
               <h3>Community & Mentorship</h3>
               <ul class="benefit-list">
@@ -424,7 +489,7 @@
                 </li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-shield-alt"></i></div>
               <h3>Responsible AI</h3>
               <ul class="benefit-list">
@@ -437,7 +502,7 @@
                 </li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-lightbulb"></i></div>
               <h3>Innovation Recognition</h3>
               <ul class="benefit-list">
@@ -452,7 +517,7 @@
                 </li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-globe"></i></div>
               <h3>Global Impact</h3>
               <ul class="benefit-list">
@@ -466,7 +531,7 @@
                 <li><i class="fas fa-check"></i> Alignment with UN SDGs</li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-certificate"></i></div>
               <h3>Skill Certification</h3>
               <ul class="benefit-list">
@@ -480,7 +545,7 @@
                 <li><i class="fas fa-check"></i> Shareable credentials</li>
               </ul>
             </article>
-            <article class="impact-item fade-in">
+            <article class="impact-item">
               <div class="impact-icon"><i class="fas fa-comments"></i></div>
               <h3>Feedback Loop</h3>
               <ul class="benefit-list">
@@ -504,85 +569,222 @@
     <footer class="footer" id="contact">
       <div class="container">
         <div class="footer-content">
-          <div class="footer-brand">
-            <img src="images/mark-dark.svg" alt="" class="brand-mark" />
-            <span class="footer-word">Dataset Lab</span>
+          <div class="footer-col">
+            <div class="footer-brand">
+              <svg
+                class="brand-logo"
+                viewBox="0 0 120 120"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient
+                    id="logoGrad2"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop
+                      offset="0%"
+                      style="stop-color: #2563eb; stop-opacity: 1"
+                    />
+                    <stop
+                      offset="100%"
+                      style="stop-color: #7c3aed; stop-opacity: 1"
+                    />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="30"
+                  cy="35"
+                  r="8"
+                  fill="url(#logoGrad2)"
+                  opacity="0.9"
+                />
+                <circle
+                  cx="30"
+                  cy="60"
+                  r="8"
+                  fill="url(#logoGrad2)"
+                  opacity="0.9"
+                />
+                <circle
+                  cx="30"
+                  cy="85"
+                  r="8"
+                  fill="url(#logoGrad2)"
+                  opacity="0.9"
+                />
+                <circle cx="60" cy="45" r="10" fill="url(#logoGrad2)" />
+                <circle cx="60" cy="75" r="10" fill="url(#logoGrad2)" />
+                <circle
+                  cx="90"
+                  cy="35"
+                  r="8"
+                  fill="url(#logoGrad2)"
+                  opacity="0.9"
+                />
+                <circle
+                  cx="90"
+                  cy="60"
+                  r="8"
+                  fill="url(#logoGrad2)"
+                  opacity="0.9"
+                />
+                <circle
+                  cx="90"
+                  cy="85"
+                  r="8"
+                  fill="url(#logoGrad2)"
+                  opacity="0.9"
+                />
+                <line
+                  x1="38"
+                  y1="35"
+                  x2="52"
+                  y2="45"
+                  stroke="url(#logoGrad2)"
+                  stroke-width="2.5"
+                  opacity="0.6"
+                />
+                <line
+                  x1="38"
+                  y1="60"
+                  x2="52"
+                  y2="75"
+                  stroke="url(#logoGrad2)"
+                  stroke-width="2.5"
+                  opacity="0.6"
+                />
+                <line
+                  x1="38"
+                  y1="85"
+                  x2="52"
+                  y2="75"
+                  stroke="url(#logoGrad2)"
+                  stroke-width="2.5"
+                  opacity="0.6"
+                />
+                <line
+                  x1="68"
+                  y1="45"
+                  x2="82"
+                  y2="35"
+                  stroke="url(#logoGrad2)"
+                  stroke-width="2.5"
+                  opacity="0.6"
+                />
+                <line
+                  x1="68"
+                  y1="45"
+                  x2="82"
+                  y2="60"
+                  stroke="url(#logoGrad2)"
+                  stroke-width="2.5"
+                  opacity="0.6"
+                />
+                <line
+                  x1="68"
+                  y1="75"
+                  x2="82"
+                  y2="60"
+                  stroke="url(#logoGrad2)"
+                  stroke-width="2.5"
+                  opacity="0.6"
+                />
+                <line
+                  x1="68"
+                  y1="75"
+                  x2="82"
+                  y2="85"
+                  stroke="url(#logoGrad2)"
+                  stroke-width="2.5"
+                  opacity="0.6"
+                />
+              </svg>
+              <span class="brand-text"
+                >Dataset<span class="brand-accent">Lab</span></span
+              >
+            </div>
+            <p class="footer-desc">
+              Preparing the world's datasets for AI. Empowering researchers and
+              innovators with clean, validated, and structured data.
+            </p>
           </div>
-          <nav>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
             <ul class="footer-links">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#impact">Impact</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li>
+                <a href="#home"><i class="fas fa-angle-right"></i> Home</a>
+              </li>
+              <li>
+                <a href="#about"><i class="fas fa-angle-right"></i> About</a>
+              </li>
+              <li>
+                <a href="#features"
+                  ><i class="fas fa-angle-right"></i> Features</a
+                >
+              </li>
+              <li>
+                <a href="#impact"><i class="fas fa-angle-right"></i> Impact</a>
+              </li>
             </ul>
-          </nav>
-          <div class="social-links">
-            <a href="#" aria-label="Twitter" target="_blank" rel="noopener">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="#contributor-benefits"
+                  ><i class="fas fa-angle-right"></i> Contributor Benefits</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-right"></i> Documentation</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-right"></i> Support</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-angle-right"></i> Blog</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Connect With Us</h4>
+            <div class="social-links">
+              <a href="#" aria-label="Twitter" target="_blank" rel="noopener">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all"
+                aria-label="LinkedIn"
+                target="_blank"
+                rel="noopener"
               >
-                <path
-                  d="M22 5.92c-.66.3-1.37.5-2.12.59.76-.46 1.34-1.18 1.61-2.04-.71.42-1.5.72-2.34.89A4.13 4.13 0 0 0 12.5 8c0 .32.04.63.11.93-3.43-.17-6.47-1.82-8.51-4.33-.36.62-.57 1.35-.57 2.12 0 1.46.74 2.75 1.86 3.5-.61-.02-1.18-.19-1.68-.46v.05c0 2.05 1.45 3.76 3.37 4.15-.35.1-.71.15-1.09.15-.27 0-.54-.03-.8-.08.54 1.7 2.1 2.93 3.95 2.97A8.29 8.29 0 0 1 2 19.54a11.62 11.62 0 0 0 6.29 1.84c7.55 0 11.68-6.26 11.68-11.68v-.53c.8-.58 1.5-1.3 2.05-2.12-.73.33-1.52.55-2.35.65z"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://www.linkedin.com/company/datasetlab-org/posts/?feedView=all"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 8.98h3.98V21H3zM9.5 8.98H13v1.63h.06c.5-.95 1.7-1.96 3.5-1.96 3.74 0 4.44 2.46 4.44 5.66V21h-4v-5.5c0-1.32 0-3-1.83-3-1.83 0-2.12 1.43-2.12 2.9V21h-4z"
-                />
-              </svg>
-            </a>
-            <a href="#" aria-label="GitHub" target="_blank" rel="noopener">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.4-1.35-1.77-1.35-1.77-1.1-.75.08-.74.08-.74 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.78.42-1.32.76-1.62-2.66-.3-5.46-1.34-5.46-5.96 0-1.32.47-2.4 1.25-3.25-.13-.3-.54-1.52.12-3.17 0 0 1.02-.33 3.34 1.24a11.5 11.5 0 0 1 6.08 0c2.32-1.57 3.34-1.24 3.34-1.24.66 1.65.25 2.87.12 3.17.78.85 1.25 1.93 1.25 3.25 0 4.63-2.8 5.65-5.47 5.95.43.37.82 1.1.82 2.22 0 1.6-.02 2.89-.02 3.28 0 .32.21.7.83.58A12 12 0 0 0 12 .5z"
-                />
-              </svg>
-            </a>
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="#" aria-label="GitHub" target="_blank" rel="noopener">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="#" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
           </div>
         </div>
-        <div class="copyright">
-          &copy; 2025 Dataset Lab. All rights reserved.
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Dataset Lab. All rights reserved. |
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+          </p>
         </div>
       </div>
     </footer>
-    <button id="scrollUpBtn" class="btn btn-primary" aria-label="Scroll to top">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        class="icon"
-      >
-        <path d="M5 15l7-7 7 7"></path>
-      </svg>
+
+    <button id="scrollUpBtn" class="scroll-top" aria-label="Scroll to top">
+      <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- JavaScript -->
     <script src="script.js"></script>
   </body>
 </html>
